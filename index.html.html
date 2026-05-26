@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> HAPPY BIRTHDAY BAE 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ff9a9e 100%);
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b8a;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 0.2; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 80px rgba(255, 107, 138, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 40px rgba(255, 107, 138, 0.4);
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .cake-icon {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #ff6b8a;
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 107, 138, 0.2);
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .click-btn {
+            background: linear-gradient(135deg, #ff6b8a, #ff8fab);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 138, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .click-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 138, 0.5);
+        }
+
+        .click-btn:active {
+            transform: scale(0.95);
+        }
+
+        .message-box {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff5f5, #fff);
+            border-radius: 20px;
+            border: 2px solid #ffceb2;
+            animation: reveal 0.8s ease-out;
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .message-box.show {
+            display: block;
+        }
+
+        .message-box h2 {
+            color: #ff6b8a;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .message-box p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-style: italic;
+            color: #ff6b8a;
+        }
+
+        .small-heart {
+            color: #ff6b8a;
+            font-size: 1.5em;
+            display: inline-block;
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .deco {
+            position: absolute;
+            font-size: 30px;
+            color: #ffceb2;
+        }
+
+        .deco-left { top: 20px; left: 20px; }
+        .deco-right { bottom: 20px; right: 20px; }
+
+        .name-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #ffceb2;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #ff6b8a;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 100;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <div class="container">
+        <span class="deco deco-left">🌸</span>
+        <span class="deco deco-right">🌹</span>
+
+        <input type="text" class="name-input" id="nameInput" placeholder=" DEAR MY LOVE EMILY...">
+
+        <div class="photo-frame">
+            <span class="cake-icon">🎂</span>
+        </div>
+
+        <h1> HAPPY BIRTHDAY MY SUPERCOPPP 🎉</h1>
+        <p class="subtitle"> CLICK THIS ONEE 💝</p>
+
+        <button class="click-btn" onclick="showMessage()">
+            CLICK ME 💕
+        </button>
+
+        <div class="message-box" id="messageBox">
+            <h2>💖 Happy Birthday! 💖</h2>
+            <p id="greetingText">EMILY</p>
+            <p style="margin-top: 15px;">
+                 Happy birthday, Love! If we were in a room full of art, I'd still stare at you. You get more beautiful everytime I look at you. 💕
+            </p>
+            <p style="margin-top: 15px;">
+                You are the reason behind my smile, the beat of my heart, and the love of my life. I am so grateful to have you by my side. May this year bring you endless joy, success, and all the love you deserve.
+            </p>
+            <p style="margin-top: 15px; font-weight: bold;">
+             Thanks for lovin me, my life became so much brighter the moment u came into it! 
+            </p>
+            <p class="signature">
+                <span class="small-heart">❤️</span><br>
+                <br>
+                <strong>THE MAN WHO LOVES YOU</strong> 💘
+            </p>
+        </div>
+    </embed>
+
+    <script>
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💕', '💖', '💗', '❤️', '💘', '💞'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function showMessage() {
+            const name = document.getElementById('nameInput').value;
+            const messageBox = document.getElementById('messageBox');
+            const greetingText = document.getElementById('greetingText');
+            
+            if (!name.trim()) {
+                alert('PASSWORD PLEASE💕');
+                return;
+            }
+            
+            greetingText.innerHTML = `FOR <strong>${name}</strong> `;
+            
+            messageBox.classList.add('show');
+            
+            createConfetti();
+            
+            setTimeout(() => {
+                messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b8a', '#ff8fab', '#ffd700', '#ff69b4', '#ffb6c1'];
+            const confettiCount = 50;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                } else {
+                    confetti.style.transform = 'rotate(45deg)';
+                }
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        createFloatingHearts();
+
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                showMessage();
+            }
+        });
+    </script>
+</body>
+</html>
